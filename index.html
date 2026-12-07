@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W-StudioX</title>
+<link rel="icon" href="brand/favicon.svg">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="edit.css">
+<link rel="stylesheet" href="mixer.css">
+<link rel="stylesheet" href="tune.css">
+<link rel="stylesheet" href="keyfinder.css">
+<link rel="stylesheet" href="edit2.css">
+<link rel="stylesheet" href="wmaster.css">
+</head>
+<body>
+<nav class="menubar" id="menubar"></nav>
+<header class="topbar">
+  <div class="brand">
+    <span class="wordmark"><b>W</b>-Studio<i>X</i></span>
+    <button class="project-btn" id="projectBtn" title="Şarkılar"><span id="projectName">—</span><span class="caret">▾</span></button>
+    <div class="undo">
+      <button class="ubtn" id="btnUndo" title="Geri al (⌘Z)"><svg viewBox="0 0 24 24"><path d="M9 7H5V3M5.6 7.1A8 8 0 1 1 4 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="ubtn" id="btnRedo" title="Yinele (⇧⌘Z)"><svg viewBox="0 0 24 24"><path d="M15 7h4V3M18.4 7.1A8 8 0 1 0 20 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+
+  <div class="transport">
+    <button class="tbtn" id="btnHome" title="Başa dön (Enter)"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+    <button class="tbtn" id="btnStop" title="Durdur (iki kez: başa)"><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg></button>
+    <button class="tbtn play" id="btnPlay" title="Çal / Durdur (Boşluk)"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg></button>
+    <button class="tbtn rec" id="btnRec" title="Kayıt (R)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/></svg></button>
+    <div class="clock" id="clock">00:00.0</div>
+  </div>
+
+  <div class="status">
+    <div class="latency" id="latencyBadge" title="Kendini kulaklıkta duyma gecikmesi">
+      <span class="dot"></span><span id="latencyText">—</span>
+    </div>
+    <div class="mode" id="modeBadge">MİKS</div>
+    <button class="btn ghost" id="btnSettings">Ses kartı</button>
+    <button class="btn primary" id="btnExport">Dışa aktar</button>
+  </div>
+</header>
+
+<div class="toolbar">
+  <button class="btn" id="btnAddTrack">+ Vokal kanalı</button>
+  <label class="btn" id="btnImport">+ Beat / ses dosyası<input type="file" id="fileInput" accept="audio/*,.wav,.mp3,.aif,.aiff,.m4a" hidden multiple></label>
+  <div class="tempo">
+    <label class="bpm" title="Tempo (BPM) — sürükle ya da yaz"><input type="number" id="bpm" min="30" max="300" step="1" value="90"><span>BPM</span></label>
+    <select id="beats" class="mini-sel" title="Ölçü"><option value="3">3/4</option><option value="4">4/4</option><option value="6">6/8</option></select>
+    <button class="tog" id="btnClick" title="Metronom (K)"><svg viewBox="0 0 24 24"><path d="M9 3h6l4 18H5zM12 15l5-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+    <select id="countIn" class="mini-sel" title="Kayıttan önce sayma"><option value="0">Saymadan</option><option value="1">1 ölçü say</option><option value="2">2 ölçü say</option></select>
+  </div>
+  <div class="tempo">
+    <button class="tog" id="btnLoop" title="Döngü (L) — cetvelde altın bölgeyi sürükleyerek ayarla"><svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3M3 11V9a4 4 0 0 1 4-4h13M7 22l-3-3 3-3M21 13v2a4 4 0 0 1-4 4H4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Döngü</button>
+    <button class="tog" id="btnPunch" title="Punch-in: sadece döngü bölgesine kayıt al">Punch</button>
+    <button class="tog" id="btnSnap" title="Izgara: klipler vuruşlara otursun (Alt ile serbest)"><svg viewBox="0 0 24 24"><path d="M4 4v16M10 4v16M16 4v16M22 4v16" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Izgara</button>
+  </div>
+  <div class="spacer"></div>
+  <label class="zoom" title="Yakınlaştır: +  ·  Uzaklaştır: −  ·  Tümünü sığdır: 0  ·  Cmd + tekerlek / iki parmak sıkıştır"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="range" id="zoom" min="2" max="240" value="40"></label>
+  <div class="master">
+    <span>Master</span>
+    <input type="range" id="master" min="0" max="1.5" step="0.01" value="1">
+    <div class="meter h" id="masterMeter"><i></i><i></i></div>
+    <span class="lufs" id="lufsText" title="Ses yüksekliği (kısa süreli, LUFS)">— LUFS</span>
+    <button class="btn sm mixer-btn" id="btnMixer" title="Mikser (F3)">MİKSER</button>
+    <button class="btn sm master-btn" id="btnMaster" title="Master efektleri ve otomatik master">MASTER</button>
+    <button class="btn sm master-btn wm-btn" id="btnWMaster" title="W-Master: ayrı mastering eklentisi (F7)">W·MASTER</button>
+  </div>
+</div>
+
+<main class="arrange" id="arrange">
+  <div class="headers" id="headers">
+    <div class="ruler-spacer"></div>
+    <div id="trackHeaders"></div>
+  </div>
+  <div class="timeline" id="timeline">
+    <div class="ruler" id="ruler"></div>
+    <div class="lanes" id="lanes"></div>
+    <div class="playhead" id="playhead"></div>
+    <div class="drop-new" id="dropNew">Yeni kanal olarak eklemek için buraya bırak</div>
+  </div>
+</main>
+
+<div class="empty" id="empty" hidden>
+  <h2>Boş şarkı</h2>
+  <p>Beat dosyanı buraya sürükle, sonra vokal kanalında <b>R</b>'ye basıp kayda başla.</p>
+</div>
+
+<section class="mixer collapsed" id="mixer">
+  <div class="mx-bar" id="mxBar" title="Tıkla: aç / kapat · Sürükle: boyunu değiştir">
+    <button class="mx-tog" id="mxTog"><i>▾</i> MİKSER</button>
+    <span class="mx-hint">her kanalda <b>FX ⋯</b> ile efekt ekle</span>
+  </div>
+  <div class="mx-body">
+    <div class="mx-strips" id="mxStrips"></div>
+    <div class="mx-master" id="mxMaster"></div>
+  </div>
+</section>
+
+<footer class="statusbar">
+  <span id="sbDevice">—</span>
+  <span id="sbFormat"></span>
+  <span class="sb-input">Giriş <div class="meter h small" id="inputMeter"><i></i><i></i></div></span>
+  <span id="sbMic"></span>
+  <span class="hint">Boşluk: çal · R: kayıt · B: böl · +/−: yakınlaş · <b>⌘K: tüm kısayollar</b></span>
+</footer>
+
+<!-- Ses kartı ayarları -->
+<div class="drawer" id="settings" hidden>
+  <div class="drawer-panel">
+    <div class="drawer-head"><h3>Ses kartı ve gecikme</h3><button class="x" data-close>×</button></div>
+    <section>
+      <h4>Ses girişi <small class="h4-sub">mikrofon nereden gelsin</small></h4>
+      <div id="inDeviceList" class="device-list"></div>
+      <h4 class="h4-gap">Ses çıkışı <small class="h4-sub">kulaklık / hoparlör</small></h4>
+      <div id="outDeviceList" class="device-list"></div>
+      <label class="check"><input type="checkbox" id="autoSwitch"> Ses kartı takılınca otomatik ona geç (çıkarılınca Mac'in kendi sesine döner)</label>
+    </section>
+    <section>
+      <h4>Gecikme</h4>
+      <div class="lat-grid" id="latGrid"></div>
+      <div class="field">
+        <span>Kayıt modu buffer <small>(kanal R açıkken)</small></span>
+        <div class="seg" id="recBufSeg"></div>
+      </div>
+      <div class="field">
+        <span>Miks modu buffer <small>(kayıt yokken, daha az takılma)</small></span>
+        <div class="seg" id="mixBufSeg"></div>
+      </div>
+      <div class="field">
+        <span>Örnekleme hızı</span>
+        <div class="seg" id="rateSeg"></div>
+      </div>
+      <div class="field">
+        <span>Kayıt kayması düzeltmesi <small>(vokal beat'ten geride/önde kalıyorsa)</small></span>
+        <div class="offset"><input type="range" id="latOffset" min="-50" max="50" step="0.5"><b id="latOffsetVal">0 ms</b></div>
+      </div>
+      <p class="note" id="latNote"></p>
+      <div class="measure">
+        <button class="btn" id="btnMeasure">Gecikmeyi otomatik ölç</button>
+        <p class="note">Kulaklığı mikrofonun önüne koy (ya da ses kartının çıkışını kabloyla girişe bağla), kanalda <b>R</b> açık olsun ve düğmeye bas. Birkaç tık sesi çalınır, kayıt kayması kendiliğinden ayarlanır.</p>
+        <div id="measureResult"></div>
+      </div>
+    </section>
+    <section>
+      <h4>Mikrofon girişi</h4>
+      <div id="inputCheck"></div>
+    </section>
+  </div>
+</div>
+
+<!-- Dışa aktarma -->
+<div class="modal" id="exportModal" hidden>
+  <div class="modal-panel wide">
+    <div class="drawer-head"><h3>Şarkıyı dışa aktar</h3><button class="x" data-close>×</button></div>
+    <label class="field"><span>Dosya adı</span><input type="text" id="exportName"></label>
+    <div class="field"><span>Kaydedilecek yer</span>
+      <div class="folder-row"><div class="folder-path" id="exportFolder">Proje klasörü › export</div><button class="btn" id="pickFolder">Klasör seç…</button></div>
+    </div>
+    <div class="ex-grid">
+      <div class="field"><span>Biçim</span><div class="seg" id="exFormat"></div></div>
+      <div class="field" id="exBitsField"><span>Bit derinliği</span><div class="seg" id="exBits"></div></div>
+      <div class="field" id="exKbpsField" hidden><span>MP3 kalitesi</span><div class="seg" id="exKbps"></div></div>
+      <div class="field"><span>Örnekleme hızı</span><div class="seg" id="exRate"></div></div>
+    </div>
+    <div class="field"><span>Hangi kısım</span><div class="seg" id="exRange"></div></div>
+    <label class="check"><input type="checkbox" id="exMaster" checked> Master efektlerini uygula (EQ, kompresör, limiter)</label>
+    <label class="check"><input type="checkbox" id="exStems"> Her kanalı ayrı dosya olarak da çıkar (stem)</label>
+    <p class="note" id="exNote"></p>
+    <div class="modal-actions"><button class="btn" data-close>Vazgeç</button><button class="btn primary" id="doExport">Dışa aktar</button></div>
+  </div>
+</div>
+
+<!-- Şarkılar -->
+<div class="menu" id="projectMenu" hidden></div>
+<div class="menu" id="clipMenu" hidden></div>
+<div class="toasts" id="toasts"></div>
+
+<script src="webengine/shim.js"></script>
+  <script src="app.js"></script>
+<script src="dialog.js"></script>
+<script src="commands.js"></script>
+<script src="fx.js"></script>
+<script src="tune.js"></script>
+<script src="edit.js"></script>
+<script src="master.js"></script>
+<script src="mixer.js"></script>
+<script src="edit2.js"></script>
+<script src="keyfinder.js"></script>
+<script src="graph.js"></script>
+<script src="mixer2.js"></script>
+<script src="mixer3.js"></script>
+<script src="wmaster.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+/* Efekt pencereleri */
+.fxwin {
+  position: fixed; z-index: 100;
+  background: linear-gradient(180deg, #1e1f23 0%, #16171a 100%);
+  border: 1px solid #30323a; border-radius: 11px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 24px 60px rgba(0,0,0,.6), 0 2px 8px rgba(0,0,0,.4);
+  display: flex; flex-direction: column; user-select: none;
+}
+.fxwin.w-eq { width: 560px; }
+.fxwin.w-comp { width: 380px; }
+.fxwin.w-delay { width: 340px; }
+.fxwin.w-reverb { width: 280px; }
+.fxwin-head { display: flex; align-items: center; gap: 9px; height: 36px; padding: 0 8px 0 12px; border-bottom: 1px solid #26282e; cursor: grab; border-radius: 11px 11px 0 0; background: linear-gradient(180deg, #24252a, #1d1e22); }
+.fxwin-head:active { cursor: grabbing; }
+.fxwin-title { font-size: 11.5px; font-weight: 700; letter-spacing: 2px; color: #9a9da5; }
+.fxwin.on .fxwin-title { color: var(--text); }
+.fxwin-track { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--faint); margin-left: 4px; }
+.fxwin-track::before { content: ''; width: 8px; height: 8px; border-radius: 2px; background: var(--c, var(--accent)); }
+.fxwin-x { width: 24px; height: 24px; border-radius: 6px; border: 0; background: none; color: var(--faint); font-size: 18px; line-height: 1; }
+.fxwin-x:hover { background: #2c2e34; color: var(--text); }
+.fxwin-body { padding: 14px; display: flex; flex-direction: column; gap: 12px; transition: opacity .15s; }
+.fxwin:not(.on) .fxwin-body { opacity: .5; }
+.fxwin-foot { padding: 7px 12px 9px; border-top: 1px solid #222429; font-size: 10.5px; color: var(--faint); }
+.fxwin-foot b { color: var(--muted); font-weight: 600; }
+.led { width: 10px; height: 10px; border-radius: 50%; padding: 0; border: 1px solid #3a3d44; background: #26282d; cursor: pointer; flex: none; }
+.fxwin.on .led { background: var(--accent); border-color: #f2c982; box-shadow: 0 0 7px rgba(224,164,88,.75); }
+
+/* Düğmeler */
+.knobs { display: flex; justify-content: space-around; align-items: flex-start; gap: 4px; }
+.knob { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 52px; }
+.knob svg { cursor: ns-resize; touch-action: none; display: block; }
+.k-lbl { font-size: 9px; font-weight: 600; letter-spacing: 1px; color: #7c7f88; white-space: nowrap; }
+.k-num { font: 500 10.5px/1.2 ui-monospace, "SF Mono", Menlo, monospace; color: #d9d5cc; cursor: text; padding: 1px 4px; border-radius: 3px; white-space: nowrap; }
+.k-num:hover { background: #26282d; }
+.k-track { fill: none; stroke: #2b2d33; stroke-width: 3.2; stroke-linecap: round; }
+.k-val { fill: none; stroke: var(--accent); stroke-width: 3.2; stroke-linecap: round; }
+.fxwin:not(.on) .k-val { stroke: #6b6e77; }
+.k-cap { fill: #2a2c31; stroke: #393c43; stroke-width: 1; }
+.knob svg:hover .k-cap { fill: #313339; }
+.k-ptr { stroke: #f1ece2; stroke-width: 2; stroke-linecap: round; }
+.fx-edit { width: 56px; padding: 1px 4px !important; font: 500 10.5px ui-monospace, Menlo, monospace !important; text-align: center; }
+
+/* EQ grafiği */
+.eq-graph { position: relative; height: 210px; background: #0c0d0f; border: 1px solid #22242a; border-radius: 6px; overflow: hidden; }
+.eq-canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+
+/* Kompresör */
+.comp-graph { display: flex; gap: 10px; height: 150px; }
+.comp-canvas { flex: 1; height: 100%; background: #0c0d0f; border: 1px solid #22242a; border-radius: 6px; min-width: 0; }
+.gr { width: 30px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.gr-lbl { font-size: 8.5px; font-weight: 700; letter-spacing: 1px; color: #7c7f88; }
+.gr-bar { flex: 1; width: 8px; background: #0c0d0f; border: 1px solid #22242a; border-radius: 2px; position: relative; overflow: hidden; }
+.gr-bar i { position: absolute; top: 0; left: 0; right: 0; height: 0; background: linear-gradient(180deg, #e0a458, #e5484d); }
+.gr-num { font: 500 9.5px ui-monospace, Menlo, monospace; color: #9a9da5; }
+.seg3 { display: flex; background: #0f1012; border: 1px solid #26282d; border-radius: 6px; padding: 2px; gap: 2px; }
+.seg3 button { flex: 1; background: none; border: 0; border-radius: 4px; padding: 4px 0; font-size: 9.5px; font-weight: 700; letter-spacing: .8px; color: #7c7f88; }
+.seg3 button.on { background: #2c2e34; color: var(--text); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+
+/* Reverb ortam seçici */
+.lcd { display: flex; align-items: center; background: #0c0d0f; border: 1px solid #22242a; border-radius: 6px; height: 34px; }
+.lcd-val { flex: 1; text-align: center; font: 600 11px ui-monospace, Menlo, monospace; letter-spacing: 1.2px; color: #f2c982; }
+.fxwin:not(.on) .lcd-val { color: #8d9098; }
+.lcd-arr { width: 26px; height: 100%; background: none; border: 0; color: #7c7f88; font-size: 18px; line-height: 1; }
+.lcd-arr:hover { color: var(--text); }
+.lcd { height: 40px; }
+.lcd-val { font-size: 12.5px; }
+.tb.fx.on { color: var(--accent); border-color: #6b5434; }
+.tb.fx.open { background: var(--accent); border-color: var(--accent); color: #16120b; }
+.menu, .toasts { z-index: 100000; }
+
+.fxwin-auto { margin-left: auto; display: flex; align-items: center; gap: 6px; cursor: default; }
+.fxwin-auto span { font-size: 9px; font-weight: 700; letter-spacing: 1.2px; color: var(--faint); }
+.fxwin-preset { font: inherit; font-size: 11.5px; color: var(--text); background: #121315; border: 1px solid #30323a; border-radius: 6px; height: 24px; padding: 0 6px; max-width: 170px; cursor: pointer; }
+.fxwin-preset:hover { border-color: var(--accent); }
+.fxwin.w-reverb { width: 330px; }
+.fxwin.w-delay { width: 380px; }
+.fxwin-head > * { white-space: nowrap; flex: none; }
+.fxwin.w-comp { width: 430px; }
+.fxwin.w-reverb { width: 390px; }
+.fxwin.w-delay { width: 400px; }
+.fxwin-preset { width: 160px; }
+.fxwin.w-comp, .fxwin.w-delay, .fxwin.w-reverb { width: 440px; }
+.fxwin.w-comp { width: 470px; }
+
+.fxwin-reset { height: 24px; padding: 0 8px; border-radius: 6px; border: 1px solid #30323a; background: #121315; color: var(--muted); font-size: 11.5px; }
+.fxwin-reset:hover { border-color: var(--accent); color: var(--text); }
+.fxwin.w-eq { width: 640px; }
+.fxwin.w-comp { width: 560px; }
+.fxwin.w-delay, .fxwin.w-reverb { width: 520px; }
